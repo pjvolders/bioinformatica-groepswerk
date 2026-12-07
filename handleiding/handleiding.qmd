@@ -350,9 +350,9 @@ We overlopen even de belangrijkste velden in het SAM formaat
 
 1. `SEQ_ID` - Dit is de identifier van de read/sequentie.
 2. `0` - Dit is de FLAG waarde. Een 0 betekent:
-   - De read is unpaired
-   - De read is gealigneerd naar de forward strand
-   - Geen andere speciale eigenschappen
+   + De read is unpaired
+   + De read is gealigneerd naar de forward strand
+   + Geen andere speciale eigenschappen
 3. `chr12` - De naam van het referentie chromosoom waar de read naartoe gemapt is.
 4. `120999772` - De startpositie van de alignment op het referentie chromosoom (1-based).
 5. `60` - De mapping quality score (MAPQ). Een score van 60 is zeer hoog en geeft aan dat de aligner zeer zeker is van deze mapping positie.
@@ -361,12 +361,14 @@ We overlopen even de belangrijkste velden in het SAM formaat
 12. `FFF:FFFFF...` - De kwaliteitsscores in *Phred* formaat (hier afgekort).
 
 De optionele velden aan het eind:
+
 * `NM:i:0` - Aantal mismatches in de alignment (hier 0, perfect match)
 * `MD:Z:101` - String die exact beschrijft waar mismatches zitten. 101 betekent 101 matches achter elkaar
 * `AS:i:101` - Alignment score (101 is hoog, goede alignment)
 * `XS:i:19` - Secundaire alignment score (score van de op-één-na beste alignment positie)
 
 Samengevat: BWA heeft als meest waarschijnlijke oorsprong van de read positie 120999772 op chromosoom 12 gevonden. Dit is duidelijk een zeer goede alignment want:
+
 * Hoge MAPQ score (60)
 * Perfect match (NM:i:0)
 * Grote alignment score (AS:i:101)
@@ -418,7 +420,7 @@ Zet het SAM bestand om naar een gesorteerd BAM bestand met `samtools`.
 ```bash
 module load SAMtools/1.13-GCC-10.3.0
 
-# Sorteer het BAM bestand en sla het gesorteerde bestand op onder een nieuwe naam
+# Sorteer het SAM bestand en sla het gesorteerde bestand op als BAM onder een nieuwe naam
 samtools sort mijn_staal.sam -o mijn_staal.sorted.bam
 
 # Indexeer het gesorteerde BAM bestand. De index wordt opgeslagen als NAAM_VAN_BAM.bai
@@ -450,6 +452,7 @@ VCF is een tekstbestandsformaat voor het opslaan van genoomvariaties zoals SNPs,
 
 ### Structuur van een VCF-bestand
 Een VCF-bestand bestaat uit:
+
 * Meta-informatieregels (beginnen met ##)
 * Een headerregel (begint met #)
 * Dataregels met informatie over elke variant
@@ -504,7 +507,7 @@ Open nu de aangemaakte VCF file in VS Code en beantwoord volgende vragen. Bovena
 
 # Variant Annotatie met SnpEff
 
-In het VCF bestand dat je bekomen bent bij de vorige stap zitten bijzonder veel varianten. De overgrote meerderheid heeft geen belangrijke impact omdat ze bijvoorbeeld in intergenische regio's of intronen liggen of synonieme mutaties zijn (geen verandering in aminozuursequentie). Het identificeren van één of enkele varianten die aan de basis van een ziektebeeld liggen (zoals kanker) is dus een zoektocht naar een speld in een hooiberg! Een belangrijk hulpmiddel in deze zoektocht is *variant annotatie* waarbij we voor elke variant de impact op het eiwit gaan bepalen. Een veelgebruikte tool hiervoor is snpEff. SnpEff maakt gebruik van een databank die gen en eiwitposities ten opzicht van het referentiegenoom bevat. Op die manier kan de impact van een variant op de eiwitsequentie bepaald worden.
+In het VCF bestand dat je bekomen bent bij de vorige stap zitten bijzonder veel varianten. De overgrote meerderheid heeft geen belangrijke impact omdat ze bijvoorbeeld in intergenische regio's of intronen liggen of synonieme mutaties zijn (geen verandering in aminozuursequentie). Het identificeren van één of enkele varianten die aan de basis van een ziektebeeld liggen (zoals kanker) is dus een zoektocht naar een speld in een hooiberg! Een belangrijk hulpmiddel in deze zoektocht is *variant annotatie* waarbij we voor elke variant de impact op het eiwit gaan bepalen. Een veelgebruikte tool hiervoor is snpEff. SnpEff maakt gebruik van een databank die gen en eiwitposities ten opzichte van het referentiegenoom bevat. Op die manier kan de impact van een variant op de eiwitsequentie bepaald worden.
 
 ```bash
 module load snpEff/5.2c-GCCcore-10.3.0-Java-11
@@ -558,11 +561,11 @@ Open het SnpEff HTML-rapport voor je geannoteerde varianten en beantwoord de vol
 4. Bereken het percentage varianten dat als 'HIGH impact' is geclassificeerd.
 
 ### Deel 2: Variant Effects Analyse
-Bekijk de 'Number of effects by type and region' sectie:
+Bekijk de secties 'Number of effects by impact' en 'Number of effects by functional class':
 
 1. Wat zijn de top 3 meest voorkomende effecten?
 2. Hoeveel missense varianten zijn er gevonden?
-4. Hoeveel splice site varianten zijn er?
+3. Hoeveel splice site varianten zijn er?
 
 ### Deel 3: Genoomregio's
 Bestudeer de 'Region counts' tabel:
@@ -583,7 +586,7 @@ Analyseer de 'Codon Changes' sectie:
 
 # Variant filtering met SnpSift
 
-Nadat we een geannoteerde VCF file hebben bekomen kunnen op basis van deze annotatie varianten filteren. Gezien de grote hoeveelheid varianten die typisch gevonden worden in een sequencing experiment is dit een cruciale stap.
+Nadat we een geannoteerde VCF file hebben bekomen kunnen we op basis van deze annotatie varianten filteren. Gezien de grote hoeveelheid varianten die typisch gevonden worden in een sequencing experiment is dit een cruciale stap.
 
 Gebruik volgende commando om alle varianten met een *allele frequency* groter dan 50% met een hoge impact te filteren en in een nieuw bestand op te slaan.
 
@@ -604,7 +607,7 @@ java -jar $SNPSIFT_JAR extractFields -s "," -e "." varianten.annotated.filtered.
 
 ## Opdrachtvragen
 
-1. Hoeveel varianten hou je over na filtering.
+1. Hoeveel varianten hou je over na filtering?
 2. In welke genen liggen deze varianten?
 3. Wat is de sequentieverandering die de variant veroorzaakt in de transcriptsequentie en eiwitsequentie?
 
