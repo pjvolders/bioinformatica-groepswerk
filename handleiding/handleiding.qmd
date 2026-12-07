@@ -44,6 +44,10 @@ Om de bio-informatica stappen uit te voeren in dit groepswerk gaan we gebruik ma
 Je bent nu ingelogd op het *KU Leuven OnDemand* platform. Hiermee kan je vanuit je webbrowser een aantal populaire applicaties opstarten op de Vlaamse SuperComputer. 
 Meer achtergrond kan je vinden in de [handleiding](https://docs.vscentrum.be/leuven/services/openondemand.html). 
 
+Je zal tijdens tijdens de opdracht werken in jouw "Data Directory" op de VSC infrastructuur. Dit is een persoonlijke opslagruimte die je kan benaderen via het OnDemand platform. De locatie van jouw Data Directory kan je terugvinden door in heet hoofdmenu van het OnDemand platform te klikken op "Files". De locatie van jouw Data Directory wordt weergegeven in de balk bovenaan en heeft de structuur `/data/.../vsc-username`. *Noteer deze locatie want we zullen ze later nodig hebben.*
+
+![De locatie van jouw Data Directory op de VSC infrastructuur](images/data_directory.png)
+
 Voor het groepswerk gaan we gebruik maken van de Visual Studio Code (VS Code) applicatie. Dit is een populaire applicatie om code te schrijven die een ingebouwde bestands browser en *terminal* vensters heeft. Om VS Code te starten via het OnDemand platform doorloop je de volgende stappen.
 
 1. Klik op het "Visual Studio Code" icoon. 
@@ -66,7 +70,7 @@ Klik nu op "Connect to Visual Studio Code". De VS Code interface verschijnt.
 
 ![De VS Code interface](images/vscode_home_annotated.png)
 
-Nu rest ons enkel nog het juiste mapje te openen. Klik hiervoor op "Open Folder" en open het mapje van jouw groepje.
+Nu rest ons enkel nog het juiste mapje te openen. Klik hiervoor op "Open Folder" en open jouw Data Directory (zie hierboven).
 
 > De sessie op de VSC cluster zal blijven openstaan tot de gevraagde tijd voorbij is of de sessie manueel gestopt wordt (rode "cancel" knop). Als je klaar bent met werken en de sessie toch laat openstaan gaat de VSC cluster onnodig gereserveerd worden en zullen andere gebruikers nodeloos moeten wachten. Sluit daarom de sessie af als je eerder klaar bent met werken dan de gevraagde tijd. Je kan steeds een nieuwe sessie starten!
 
@@ -266,6 +270,8 @@ Zo staat `(` voor een *Pred* score van 7 wat overeen komt met een kans van 20% o
 ## Opdrachten
 
 Voer volgende commando's uit in de VS Code terminal. 
+
+Kopieer het FASTQ bestand van de VSC staging map naar jouw Data Directory. Het FASTQ bestand kan je vinden op de locatie die je ontving van de lesgever. Je kan het bestand kopiëren met het `cp` commando.
 
 Op de VSC infrastructuur is er bijzonder veel software geïnstalleerd en beschikbaar voor gebruik. Vooraleer we een bepaald software programma kunnen gebruiken moeten het wel nog inladen via het `module` commando. Na het inladen blijft de software de hele sessie beschikbaar.
 
