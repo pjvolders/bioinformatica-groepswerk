@@ -25,10 +25,10 @@ Dit proces omvat:
 
 Het belang van somatische variant calling ligt in verschillende gebieden:
 
-- **Kankerdiagnostiek:** Het helpt bij het identificeren van de specifieke mutaties die een rol spelen in een individuele tumor.
-- **Gepersonaliseerde behandeling:** Kennis van de somatische varianten kan helpen bij het kiezen van de meest effectieve behandeling voor een patiënt.
-- **Onderzoek:** Het draagt bij aan ons begrip van de genetische basis van kanker en andere ziekten.
-- **Monitoring:** Het kan worden gebruikt om de evolutie van een tumor in de tijd te volgen en de respons op behandeling te evalueren.
+* **Kankerdiagnostiek:** Het helpt bij het identificeren van de specifieke mutaties die een rol spelen in een individuele tumor.
+* **Gepersonaliseerde behandeling:** Kennis van de somatische varianten kan helpen bij het kiezen van de meest effectieve behandeling voor een patiënt.
+* **Onderzoek:** Het draagt bij aan ons begrip van de genetische basis van kanker en andere ziekten.
+* **Monitoring:** Het kan worden gebruikt om de evolutie van een tumor in de tijd te volgen en de respons op behandeling te evalueren.
 
 In dit groepswerk doorlopen we de stappen die nodig zijn om somatische variant calling uit te voeren. We leren de basisprincipes van sequentieanalyse en specifieke uitdagingen van het identificeren van somatische mutaties. Hierbij reflecteren we bij elke stap over de verkregen resultaten.
 
@@ -118,9 +118,9 @@ Documenten  Downloads  Afbeeldingen  Muziek
 
 Opties:
 
-- `ls -l`: Lang formaat, toont meer details zoals de eigenaar van het bestand en de bestandsgrootte in bytes.
-- `ls -a`: Toont verborgen bestanden (die beginnen met een punt)
-- `ls -lh`: Lang formaat, maar toont de grootte van de bestanden nu in een eenvoudiger formaat (`K`: kilobyte, `M`: megabyte, `G`: gigabyte). 
+* `ls -l`: Lang formaat, toont meer details zoals de eigenaar van het bestand en de bestandsgrootte in bytes.
+* `ls -a`: Toont verborgen bestanden (die beginnen met een punt)
+* `ls -lh`: Lang formaat, maar toont de grootte van de bestanden nu in een eenvoudiger formaat (`K`: kilobyte, `M`: megabyte, `G`: gigabyte). 
 
 ### `cd` (Change Directory)
 
@@ -132,9 +132,9 @@ $ cd Documenten
 
 Speciale directories:
 
-- `.` : Huidige directory
-- `..`: Bovenliggende directory
-- `~` : Thuisdirectory van de gebruiker
+* `.` : Huidige directory
+* `..`: Bovenliggende directory
+* `~` : Thuisdirectory van de gebruiker
 
 ### `mkdir` (Make Directory)
 
@@ -218,7 +218,7 @@ Hier is `ls` de opdracht, `-l` een optie, en `Documenten` een argument.
 1. Gebruik de pijltjestoetsen omhoog en omlaag om door je opdrachtgeschiedenis te navigeren.
 2. Gebruik Tab voor automatische aanvulling van bestands- en mapnamen.
 3. Gebruik `man` gevolgd door een opdrachtnaam om de handleiding te zien (bijv. `man ls`).
-4. In de sidebar/zijbalk van VS Code kan de bestanden en mappen zien je aanmaakt. Zo kan je zien of je opdracht gelukt is.
+4. In de sidebar/zijbalk van VS Code kan je de bestanden en mappen zien je aanmaakt. Zo kan je zien of je opdracht gelukt is.
 
 ## Oefenopdrachten
 
@@ -265,7 +265,7 @@ $$
 P = 10^{\frac{-Q}{10}}
 $$
 
-Zo staat `(` voor een *Pred* score van 7 wat overeen komt met een kans van 20% op een foutieve call. Hoe zuiverder het signaal in de sequencer, hoe zekerder de call. Het staal, de staalvoorbereiding of *library preparation* en de sequencing(reagentia) kunnen aanleiding geven tot minder kwalitatieve data. Die slechte kwaliteit zal in de verdere bio-informatica analyse resulteren in een slecht of onbetrouwbaar resultaat. Daarom is de eerste stap in een bio-informatica analyse van sequencing data een kwaliteitscontrole op basis van de *Phred* kwaliteitsscores is de FASTQ bestanden. Het FastQC programma berekent samenvattende statistieken over alle entries in een FASTQ bestand en geeft deze weer in een rapport.
+Zo staat `(` voor een *Phred* score van 7 wat overeen komt met een kans van 20% op een foutieve call. Hoe zuiverder het signaal in de sequencer, hoe zekerder de call. Het staal, de staalvoorbereiding of *library preparation* en de sequencing(reagentia) kunnen aanleiding geven tot minder kwalitatieve data. Die slechte kwaliteit zal in de verdere bio-informatica analyse resulteren in een slecht of onbetrouwbaar resultaat. Daarom is de eerste stap in een bio-informatica analyse van sequencing data een kwaliteitscontrole op basis van de *Phred* kwaliteitsscores in de FASTQ bestanden. Het FastQC programma berekent samenvattende statistieken over alle entries in een FASTQ bestand en geeft deze weer in een rapport.
 
 ## Opdrachten
 
@@ -273,7 +273,7 @@ Voer volgende commando's uit in de VS Code terminal.
 
 Kopieer het FASTQ bestand van de VSC staging map naar jouw Data Directory. Het FASTQ bestand kan je vinden op de locatie die je ontving van de lesgever. Je kan het bestand kopiëren met het `cp` commando.
 
-Op de VSC infrastructuur is er bijzonder veel software geïnstalleerd en beschikbaar voor gebruik. Vooraleer we een bepaald software programma kunnen gebruiken moeten het wel nog inladen via het `module` commando. Na het inladen blijft de software de hele sessie beschikbaar.
+Op de VSC infrastructuur is er bijzonder veel software geïnstalleerd en beschikbaar voor gebruik. Vooraleer we een bepaald software programma kunnen gebruiken moeten we het wel nog inladen via het `module` commando. Na het inladen blijft de software de hele sessie beschikbaar.
 
 Laad de FastQC module
 
@@ -323,7 +323,7 @@ Het FastQC rapport wordt gegenereerd, dit duurt enkele seconden. Hierna zie je h
 # Read Mapping met BWA
 
 ## Doel
-In deze stap worden de sequenties in de FASTQ-bestanden uitgelijnd (gealigneerd) met een referentiegenoom. Het resultaat zal de meest waarschijnlijke oorsprong van de read zijn alsook op welke manier deze verschilt van het referentie genoom. Dit proces gebruikt snelle algoritmen om te bepalen waar elke read het best past op het referentiegenoom. Het resultaat van deze alignment wordt opgeslagen in SAM- of BAM-formaat. BWA (Burrows-Wheeler Aligner) is een veelgebruikte tool om reads te aligneren tegen een referentiegenoom.
+In deze stap worden de sequenties in de FASTQ-bestanden uitgelijnd (gealigneerd) met een referentiegenoom. Het resultaat zal de meest waarschijnlijke oorsprong van de read zijn alsook op welke manier deze verschilt van het referentiegenoom. Dit proces gebruikt snelle algoritmen om te bepalen waar elke read het best past op het referentiegenoom. Het resultaat van deze alignment wordt opgeslagen in SAM- of BAM-formaat. BWA (Burrows-Wheeler Aligner) is een veelgebruikte tool om reads te aligneren tegen een referentiegenoom.
 
 ## SAM-formaat (Sequence Alignment/Map)
 
@@ -332,8 +332,9 @@ SAM is een tekstbestandsformaat voor het opslaan van sequentie-alignments. Het w
 
 ### Structuur van een SAM-bestand
 Een SAM-bestand bestaat uit:
-- Een optionele headergedeelte (regels die beginnen met \@)
-- Alignment-gedeelte met één regel per alignment
+
+* Een optionele headergedeelte (regels die beginnen met \@)
+* Alignment-gedeelte met één regel per alignment
 
 ### Voorbeeld van een SAM-entry
 ```
@@ -360,16 +361,16 @@ We overlopen even de belangrijkste velden in het SAM formaat
 12. `FFF:FFFFF...` - De kwaliteitsscores in *Phred* formaat (hier afgekort).
 
 De optionele velden aan het eind:
-- `NM:i:0` - Aantal mismatches in de alignment (hier 0, perfect match)
-- `MD:Z:101` - String die exact beschrijft waar mismatches zitten. 101 betekent 101 matches achter elkaar
-- `AS:i:101` - Alignment score (101 is hoog, goede alignment)
-- `XS:i:19` - Secundaire alignment score (score van de op-één-na beste alignment positie)
+* `NM:i:0` - Aantal mismatches in de alignment (hier 0, perfect match)
+* `MD:Z:101` - String die exact beschrijft waar mismatches zitten. 101 betekent 101 matches achter elkaar
+* `AS:i:101` - Alignment score (101 is hoog, goede alignment)
+* `XS:i:19` - Secundaire alignment score (score van de op-één-na beste alignment positie)
 
 Samengevat: BWA heeft als meest waarschijnlijke oorsprong van de read positie 120999772 op chromosoom 12 gevonden. Dit is duidelijk een zeer goede alignment want:
-- Hoge MAPQ score (60)
-- Perfect match (NM:i:0)
-- Grote alignment score (AS:i:101)
-- Groot verschil tussen beste en tweede beste alignment (AS:i:101 vs XS:i:19)
+* Hoge MAPQ score (60)
+* Perfect match (NM:i:0)
+* Grote alignment score (AS:i:101)
+* Groot verschil tussen beste en tweede beste alignment (AS:i:101 vs XS:i:19)
 
 > In de praktijk gaan we de alignments in een SAM bestand nooit manueel inspecteren maar zullen we samenvattende statistieken berekenen zoals `fastqc` doet met een FASTQ bestand.
 
@@ -401,9 +402,9 @@ bwa mem -R '@RG\tID:samplename\tSM:samplename' $REF naam_van_fastq_bestand.fastq
 BAM is de binaire versie van het SAM-formaat. Het bevat dezelfde informatie als SAM, maar in een gecomprimeerde, binaire vorm (vergelijk het met een `zip` bestand). Bestanden zijn dus een stuk kleiner en dat spaart ruimte bij het archiveren en tijd bij het kopiëren van bestanden. Om BAM files efficient te kunnen verwerken worden de reads vaak gesorteerd volgens positie in het referentiegenoom en wordt er een index aangemaakt. Dit maakt de vervolgstappen een stuk sneller.
 
 ### Kenmerken van BAM
-- Neemt minder opslagruimte in beslag dan SAM
-- Sneller te verwerken door computers
-- Kan worden geïndexeerd voor snelle toegang tot specifieke regio's
+* Neemt minder opslagruimte in beslag dan SAM
+* Sneller te verwerken door computers
+* Kan worden geïndexeerd voor snelle toegang tot specifieke regio's
 
 ### Voorbeeld
 Omdat BAM een binair formaat is, kunnen we geen leesbaar voorbeeld geven zoals bij SAM. In de praktijk kan je speciale software gebruiken om BAM-bestanden te bekijken of te bewerken.
@@ -449,9 +450,9 @@ VCF is een tekstbestandsformaat voor het opslaan van genoomvariaties zoals SNPs,
 
 ### Structuur van een VCF-bestand
 Een VCF-bestand bestaat uit:
-- Meta-informatieregels (beginnen met ##)
-- Een headerregel (begint met #)
-- Dataregels met informatie over elke variant
+* Meta-informatieregels (beginnen met ##)
+* Een headerregel (begint met #)
+* Dataregels met informatie over elke variant
 
 ### Voorbeeld van een VCF-entry
 ```
@@ -461,14 +462,14 @@ Een VCF-bestand bestaat uit:
 ```
 
 ### Uitleg
-- CHROM: Chromosoom
-- POS: Positie van de variant
-- ID: Optionele variant identifier (bijv. rs-nummer van gekende varianten in de dbSNP databank)
-- REF: Referentie-allel zoals het in het referentiegenoom aanwezig is
-- ALT: Alternatief allel dat gevonden werd in het staal
-- QUAL: Kwaliteitsscore
-- FILTER: Filter status (PASS betekent dat de variant alle filters heeft gepasseerd)
-- INFO: Aanvullende informatie over de variant zoals de *depth* (`DP`) en de *allele frequency* (`AF`)
+* CHROM: Chromosoom
+* POS: Positie van de variant
+* ID: Optionele variant identifier (bijv. rs-nummer van gekende varianten in de dbSNP databank)
+* REF: Referentie-allel zoals het in het referentiegenoom aanwezig is
+* ALT: Alternatief allel dat gevonden werd in het staal
+* QUAL: Kwaliteitsscore
+* FILTER: Filter status (PASS betekent dat de variant alle filters heeft gepasseerd)
+* INFO: Aanvullende informatie over de variant zoals de *depth* (`DP`) en de *allele frequency* (`AF`)
 
 ## Opdrachten
 
