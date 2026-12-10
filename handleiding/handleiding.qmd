@@ -52,9 +52,10 @@ Voor het groepswerk gaan we gebruik maken van de Visual Studio Code (VS Code) ap
 
 1. Klik op het "Visual Studio Code" icoon. 
 2. Er verschijnt een formulier met een aantal opties. Controleer volgende opties en pas aan indien nodig.
-    - **Account:** lp_h_edu_bioinformatics_2026
-    - **Number of hours:** 1 (of meer als je langer wenst te werken aan de opdracht)
-    - **Required memory per core in megabytes:**: 6800
+   + **Cluster:** wice
+   + **Account:** lp_h_edu_bioinformatics_2026
+   + **Number of hours:** 1 (of meer als je langer wenst te werken aan de opdracht)
+   + **Required memory per core in megabytes:**: 6800
 3. Klik op "Launch"
 4. Een overzicht van jouw recente sessies verschijnt met bovenaan de VS Code sessie met status "Queued"
 
